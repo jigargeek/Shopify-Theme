@@ -1,0 +1,59 @@
+.wishlist-btn {
+  position: absolute;
+  top: 15px;
+  right: 15px;
+  background: #fff;
+  border: none;
+  cursor: pointer;
+  border-radius: 50%;
+  padding: 8px;
+}
+
+.wishlist-btn.active svg {
+  fill: red;
+  stroke: red;
+}
+
+.product-image {
+    position: relative;
+    overflow: hidden;
+}
+
+.product-image img {
+
+    width:100%;
+    display:block;
+
+    transition:.35s;
+}
+
+.secondary-image{
+
+    position:absolute;
+
+    inset:0;
+
+    opacity:0;
+}
+
+.product-card:hover .primary-image{
+
+    opacity:0;
+}
+
+.product-card:hover .secondary-image{
+
+    opacity:1;
+}
+
+.primary-image,
+.secondary-image{
+
+    transition:.4s ease;
+}
+
+.product-card:hover .secondary-image{
+
+    transform:scale(1.05);
+
+}

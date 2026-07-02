@@ -1,0 +1,125 @@
+{{ 'hero-banner-slider.css' | asset_url | stylesheet_tag }}
+
+<script
+  src="{{ 'hero-banner-slider.js' | asset_url }}"
+  defer
+></script>
+
+<div class="hero-slider" data-autoplay="{{ section.settings.autoplay }}" data-speed="{{ section.settings.speed }}">
+
+  <div class="hero-slider-wrapper">
+
+    {% for block in section.blocks %}
+
+      <div class="hero-slide" {{ block.shopify_attributes }}>
+
+        {% if block.settings.image %}
+          {{
+            block.settings.image
+            | image_url: width: 2000
+            | image_tag
+          }}
+        {% endif %}
+
+        <div class="hero-content">
+
+          <h2>
+            {{ block.settings.heading }}
+          </h2>
+
+          <div>
+            {{ block.settings.description }}
+          </div>
+
+          {% if block.settings.button_text != blank %}
+            <a
+              href="{{ block.settings.button_link }}"
+              class="hero-button"
+            >
+              {{ block.settings.button_text }}
+            </a>
+          {% endif %}
+
+        </div>
+
+      </div>
+
+    {% endfor %}
+
+  </div>
+
+  <button class="hero-prev">
+    ←
+  </button>
+
+  <button class="hero-next">
+    →
+  </button>
+  <div class="hero-pagination">
+    {% for block in section.blocks %}
+        <button class="hero-dot {% if forloop.first %}active{% endif %}" data-index="{{ forloop.index0 }}"></button>
+    {% endfor %}
+   </div>
+</div>
+
+{% schema %}
+{
+  "name": "Hero Banner Slider",
+  "max_blocks": 10,
+  "settings": [
+    {
+        "type": "checkbox",
+        "id": "autoplay",
+        "label": "Enable Autoplay",
+        "default": true
+    },
+    {
+        "type": "range",
+        "id": "speed",
+        "label": "Autoplay Speed (Seconds)",
+        "min": 2,
+        "max": 10,
+        "step": 1,
+        "default": 5
+    }
+  ],
+  "blocks": [
+    {
+      "type": "slide",
+      "name": "Slide",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Background Image"
+        },
+        {
+          "type": "text",
+          "id": "heading",
+          "label": "Heading"
+        },
+        {
+          "type": "richtext",
+          "id": "description",
+          "label": "Description"
+        },
+        {
+          "type": "text",
+          "id": "button_text",
+          "label": "Button Text"
+        },
+        {
+          "type": "url",
+          "id": "button_link",
+          "label": "Button Link"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Hero Banner Slider"
+    }
+  ]
+}
+{% endschema %}

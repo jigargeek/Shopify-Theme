@@ -1,0 +1,99 @@
+{{ 'header.css' | asset_url | stylesheet_tag }}
+<script
+  src="{{ 'header.js' | asset_url }}"
+  defer
+></script>
+<header class="site-header">
+  <div class="page-width">
+    <div class="header-wrapper">
+      <button class="mobile-menu-toggle">
+        {% render 'icon-hamburger' %} 
+      </button>
+      <div class="mobile-menu">
+
+          <ul>
+
+            {% for link in section.settings.menu.links %}
+
+              <li>
+                <a href="{{ link.url }}">
+                  {{ link.title }}
+                </a>
+              </li>
+
+            {% endfor %}
+
+          </ul>
+
+        </div>
+      <div class="header-logo">
+        <a href="{{ routes.root_url }}">
+          {% if section.settings.logo %}
+            {{
+              section.settings.logo
+              | image_url: width: 300
+              | image_tag: class: 'site-logo'
+            }}
+          {% else %}
+            <h2 class="header__title">
+              <a href="{{ routes.root_url }}">{{ shop.name }}</a>
+            </h2>
+          {% endif %}
+        </a>
+      </div>
+
+      <nav class="header__menu">
+        {% for link in section.settings.menu.links %}
+          <a href="{{ link.url }}">{{ link.title }}</a>
+        {% endfor %}
+      </nav>
+
+      <div class="header__icons">
+        <div class="header-search">
+          <a href="{{ routes.search_url }}">
+            {% render 'icon-search', size: 24 %}
+          </a>
+        </div>
+        {% if shop.customer_accounts_enabled %}
+          <shopify-account menu="{{ section.settings.customer_account_menu }}">
+            {% render 'icon-account' %}
+          </shopify-account>
+        {% endif %}
+
+        <a href="{{ routes.cart_url }}">
+          {% if cart.item_count > 0 %}
+            <sup>{{ cart.item_count }}</sup>
+          {% endif %}
+          {% render 'icon-cart' %}
+
+        </a>
+      </div>
+
+    </div>
+  </div>
+</header>
+
+
+{% schema %}
+{
+  "name": "t:general.header",
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "logo",
+      "label": "Logo"
+    },
+    {
+      "type": "link_list",
+      "id": "menu",
+      "label": "t:labels.menu"
+    },
+    {
+      "type": "link_list",
+      "id": "customer_account_menu",
+      "label": "t:labels.customer_account_menu",
+      "default": "customer-account-main-menu"
+    },
+  ]
+}
+{% endschema %}

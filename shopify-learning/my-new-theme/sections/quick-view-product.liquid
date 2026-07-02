@@ -1,0 +1,74 @@
+{% comment %} {% assign current_variant = product.selected_or_first_available_variant %} {% endcomment %}
+{% assign current_variant = product.selected_or_selected_available_variant %}
+
+{% if product.selected_variant %}
+{% assign current_variant = product.selected_variant %}
+{% endif %}
+<div class="quick-view-product">
+
+    <div class="quick-view-grid">
+
+        <div class="quick-view-images">
+
+            <img class="quick-view-image" src="{{ current_variant.featured_image | image_url: width:900 }}" width="900" height="900">
+            
+
+        </div>
+
+        <div class="quick-view-info">
+
+            <h2>{{ product.title }}</h2>    
+
+                <div class="quick-view-price">
+                    {{ current_variant.price | money }}
+                </div>                
+                <input type="hidden" name="id" class="variant-id" value="{{ current_variant.id }}">
+
+                {% comment %} <img
+                    class="quick-view-image"
+                    src="{{ current_variant.featured_image | image_url: width:700 }}" width="700" height="700"> {% endcomment %}
+
+            {% unless product.has_only_default_variant %}
+
+                {% for option in product.options_with_values %}
+
+                    <label>{{ option.name }}</label>
+
+                    <select class="variant-option" data-option-index="{{ forloop.index0 }}">
+
+                        {% for value in option.values %}
+
+                            <option value="{{ value }}"
+                                {% if option.selected_value == value %}
+                                    selected
+                                {% endif %}
+                                >
+                                {{ value }}
+                            </option>
+
+                        {% endfor %}
+
+                    </select>
+
+                {% endfor %}
+
+            {% endunless %}
+
+            <button type="submit" class="quick-view-add-to-cart">Add to Cart</button>
+
+        </div>
+
+    </div>
+
+</div>
+
+<script type="application/json" class="product-variants-json">
+  {{ product.variants | json }}
+</script>
+
+{% schema %}
+{
+  "name": "Quick View Product",
+  "settings": []
+}
+{% endschema %}

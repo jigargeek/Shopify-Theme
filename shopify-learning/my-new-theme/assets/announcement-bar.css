@@ -1,0 +1,19 @@
+.announcement-bar {
+  padding: 12px 20px;
+  text-align: center;
+  font-size: 14px;
+}
+
+.page-width {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.announcement-bar .page-width a{
+  color: white;
+  text-decoration: none;
+}
+
+.announcement-bar .page-width a:hover{
+  color: black;
+}

@@ -1,0 +1,86 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "hero_banner_slider_v2_pQA3Xc": {
+      "type": "hero-banner-slider-v2",
+      "blocks": {
+        "slide_MhM96J": {
+          "type": "slide",
+          "settings": {
+            "image": "shopify://shop_images/man-looks-to-the-left-on-a-fall-day.jpg",
+            "heading": "What is Lorem Ipsum?",
+            "description": "<p><strong>Lorem Ipsum</strong> is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since 1966, when designers at Letraset and James Mosley, the librarian at St Bride Printing Library in London, took a 1914 Cicero translation and scrambled it to make dummy text for Letraset's Body Type sheets. It has survived not only many decades, but also the leap into electronic typesetting, remaining essentially unchanged. It was popularised thanks to these sheets and more recently with desktop publishing software like Aldus PageMaker and Microsoft Word including versions of Lorem Ipsum.</p>",
+            "button_text": "Learn More",
+            "button_link": "shopify://pages/about-us"
+          }
+        },
+        "slide_nktmXt": {
+          "type": "slide",
+          "settings": {
+            "image": "shopify://shop_images/watermark-1.jpg",
+            "heading": "Where does it come from?",
+            "description": "<p>Contrary to popular belief, Lorem Ipsum is not simply random text. It has roots in a piece of classical Latin literature from 45 BC, making it over 2000 years old. Richard McClintock, a Latin professor at Hampden-Sydney College in Virginia, looked up one of the more obscure Latin words, consectetur, from a Lorem Ipsum passage, and going through the cites of the word in classical literature, discovered the undoubtable source. Lorem Ipsum comes from sections 1.10.32 and 1.10.33 of \"de Finibus Bonorum et Malorum\" (The Extremes of Good and Evil) by Cicero, written in 45 BC. This book is a treatise on the theory of ethics, very popular during the Renaissance. The first line of Lorem Ipsum, \"Lorem ipsum dolor sit amet..\", comes from a line in section 1.10.32.</p>",
+            "button_text": "",
+            "button_link": ""
+          }
+        },
+        "slide_Xgd6kd": {
+          "type": "slide",
+          "settings": {
+            "image": "shopify://shop_images/mens-fashion-man-in-shirt-and-jeans-leaning-on-bicycle.jpg",
+            "heading": "Why do we use it?",
+            "description": "<p>It is a long established fact that a reader will be distracted by the readable content of a page when looking at its layout. The point of using Lorem Ipsum is that it has a more-or-less normal distribution of letters, as opposed to using 'Content here, content here', making it look like readable English. Many desktop publishing packages and web page editors now use Lorem Ipsum as their default model text, and a search for 'lorem ipsum' will uncover many web sites still in their infancy. Various versions have evolved over the years, sometimes by accident, sometimes on purpose (injected humour and the like).</p>",
+            "button_text": "",
+            "button_link": ""
+          }
+        }
+      },
+      "block_order": [
+        "slide_MhM96J",
+        "slide_nktmXt",
+        "slide_Xgd6kd"
+      ],
+      "name": "Hero Banner Slider V2",
+      "settings": {
+        "autoplay": true,
+        "speed": 5,
+        "content_alignment": "left",
+        "overlay_color": "#000000",
+        "overlay_opacity": 40
+      }
+    },
+    "featured_collection_slider_9wCTPM": {
+      "type": "featured-collection-slider",
+      "name": "Featured Collection Slider",
+      "settings": {
+        "heading": "Featured Collection Products",
+        "description": "",
+        "collection": "automated-collection",
+        "products_to_show": 20,
+        "prd_vendor": true,
+        "prd_price": true,
+        "prd_cmp_price": true,
+        "prd_sale_price": true,
+        "prd_show_cart": true,
+        "show_wishlist": true,
+        "enable_loop": true,
+        "enable_autoplay": true,
+        "autoplay_speed": 5,
+        "show_navigation": true,
+        "show_pagination": true
+      }
+    }
+  },
+  "order": [
+    "hero_banner_slider_v2_pQA3Xc",
+    "featured_collection_slider_9wCTPM"
+  ]
+}

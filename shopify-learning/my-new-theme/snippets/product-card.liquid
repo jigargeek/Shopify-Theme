@@ -1,0 +1,124 @@
+<div class="product-card" data-product-id="{{ product.id }}">
+    {% if section.settings.show_wishlist %}
+    <button
+        class="wishlist-btn"
+        data-product-id="{{ product.id }}"
+    >
+        {% render 'icon-heart' %}
+    </button>
+    {% endif %}
+    <a href="{{ product.url }}">
+
+        {% if product.featured_image %}
+
+            {% comment %} {{
+                product.featured_image
+                | image_url: width: 600
+                | image_tag: loading:'lazy', 
+                widths:'200,300,400,600',
+                class:'product-image'
+            }} {% endcomment %}
+
+            <img class="product-image" src="{{ product.featured_image | image_url: width:700 }}" width="700" height="700">
+ 
+        {% endif %}
+        {% assign hover_image = product.images[1] | default: product.featured_image %}
+        
+        {{
+            hover_image
+            | image_url: width:600
+            | image_tag:
+            class:'secondary-image'
+        }}
+    </a>
+
+    {% if product.compare_at_price > product.price %}
+        {% if section.settings.prd_sale_price %}
+            <span class="sale-badge">
+                Sale
+            </span>
+        {% endif %}
+    {% endif %}
+
+    <div class="product-info">
+        {% if section.settings.prd_vendor %}
+        <p class="vendor">
+            {{ product.vendor }}
+        </p>
+        {% endif %}
+        <h3>
+
+            <a href="{{ product.url }}">
+                {{ product.title }}
+            </a>
+
+        </h3>
+        {% if section.settings.prd_price %}
+            <div class="product-price">
+
+                {% if product.compare_at_price > product.price %}
+                        <span class="sale-price">
+
+                            {{ product.price | money }}
+
+                        </span>
+                    {% if section.settings.prd_cmp_price %}
+                        <del>
+
+                            {{ product.compare_at_price | money }}
+
+                        </del>
+                    {% endif %}
+                {% else %}
+
+                    {{ product.selected_or_first_available_variant.price | money }}
+
+                {% endif %}
+
+            </div>
+        {% endif %}
+
+        {% unless product.has_only_default_variant %}
+
+                {% for option in product.options_with_values %}
+
+                    <label>{{ option.name }}</label>
+
+                    <select class="variant-option" data-option-index="{{ forloop.index0 }}">
+
+                        {% for value in option.values %}
+
+                            <option>{{ value }}</option>
+
+                        {% endfor %}
+
+                    </select>
+
+                {% endfor %}
+
+            {% endunless %}
+
+        {% if section.settings.prd_show_cart %}
+            <form class="quick-add-form">
+
+                <input
+                    type="hidden"
+                    name="id"
+                    value="{{ product.selected_or_first_available_variant.id }}"
+                >
+
+                <button type="submit">Add to Cart</button>
+                
+            </form>
+            <button 
+                class="quick-view-btn" 
+                data-url="{{ product.url }}" 
+                data-section-id="quick-view-product" 
+                data-variant-id="{{ product.selected_or_first_available_variant.id }}"
+                data-section-id="quick-view-product">Quick View</button>
+        {% endif %}
+    </div>
+<script type="application/json" class="product-json">
+  {{ product.variants | json }}
+</script>
+</div>
